@@ -1,21 +1,13 @@
 import turtle as t
 import random as r
 
-wn = t.Screen()
 hasSetColour = False
-w = 1500
-h = 800
-wn.setup(width = w, height = h)
+w = 400
+h = 200
 t.speed(0)
-wn.tracer(0) 
 
-def getRandomColour():
-    hexSymbols = ["0","1","3","4","5","6","7","8","9","A","B","C","D","E","F"]
-    hexString = "#"
-    for x in range(6):
-        singleHex = r.randint(0,14)
-        hexString= hexString + hexSymbols[singleHex]
-    return hexString
+def setRandomPenColor():
+    t.pencolor(r.random(), r.random(), r.random())
 
 def outOfBoundsCheck():
     t.penup()
@@ -26,22 +18,24 @@ def outOfBoundsCheck():
 def goCrazy():
     distance = r.randint(10,40)
     if (hasSetColour == False):
-        colour = getRandomColour()
-        t.fillcolor(colour)
-        t.color(colour)
-    t.begin_fill()
+        # colour = getRandomColour()
+        # t.fillcolor(colour)
+        setRandomPenColor()
+    # t.begin_fill()
+    t.pensize(r.randrange(1,6))
     for x in range(r.randint(3,70)):
-        t.pensize(r.random())
         t.left(r.randint(0,360))
         t.forward(r.randint(-(distance),(distance)))
-    t.end_fill()
+    # t.end_fill()
     outOfBoundsCheck()
-    wn.update()
 
-def close():
-    wn.bye()
-  
-wn.onkeypress(goCrazy,"1")
-wn.onkeypress(close,"#")
-wn.listen()
-t.mainloop()
+userInput = "5"
+print("Input the number of ")
+print("shapes you want ")
+print("to draw: ")
+while userInput != "0":
+    userInput = input()
+    for i in range(0, int(userInput)):  
+        goCrazy()
+
+# t.mainloop()
